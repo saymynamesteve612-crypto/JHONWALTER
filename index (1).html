@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JHONWALTER — Traditional Tea, Modern Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Noto+Serif+Tamil:wght@400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --espresso: #30231d;
+      --brown: #593d2b;
+      --body: #50453e;
+      --blush: #ffdbc7;
+      --sage: #dbe7c9;
+      --sand: #e8dccb;
+      --divider: #d3c3bb;
+      --ink-green: #151e0c;
+      --olive: #78836a;
+      --footer-line: #634f46;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .serif { font-family: 'Playfair Display', serif; font-weight: 400; }
+    .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2.3px;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    /* Placeholder used when a photo is not yet added to /images */
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background-color: #8a6a52;
+    }
+    .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary { background: var(--blush); color: var(--espresso); }
+    .btn-outline { border: 1px solid var(--brown); color: var(--brown); background: transparent; }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 80px;
+      gap: 24px;
+    }
+    .wordmark { display: flex; flex-direction: column; gap: 2px; }
+    .wordmark .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: 0.9px;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+    .wordmark .tag {
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 1.15px;
+      color: var(--brown);
+    }
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--espresso);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--espresso);
+      display: grid;
+      grid-template-columns: 680px 1fr;
+      min-height: 620px;
+    }
+    .hero-copy {
+      padding: 50px 48px 50px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      justify-content: center;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blush);
+    }
+    .hero-eyebrow .tamil {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 15px;
+    }
+    .hero-eyebrow .eyebrow { color: var(--blush); font-size: 11px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 82px;
+      line-height: 1.02;
+      letter-spacing: -2.8px;
+      color: var(--cream);
+      padding-left: 7px;
+    }
+    .hero h1 em { color: var(--blush); }
+    .hero-lede {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--cream);
+      max-width: 402px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-actions .btn-primary { color: var(--espresso); }
+    .hero-actions .text-link { color: var(--cream); font-weight: 700; font-size: 14px; }
+    .hero-photo { min-height: 620px; border-radius: 0; }
+
+    /* ---------- Highlights band ---------- */
+    .band {
+      background: var(--sage);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2.2px;
+    }
+    .band .star { font-weight: 400; font-size: 13px; letter-spacing: 0; }
+
+    /* ---------- House favorites ---------- */
+    .favorites {
+      background: var(--cream);
+      padding: 80px 80px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .section-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+    .section-intro .eyebrow { margin-bottom: 10px; display: block; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 54px;
+      line-height: 1.1;
+      letter-spacing: -1.4px;
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+    .section-intro p {
+      width: 330px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--body);
+    }
+    .dish-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .dish { display: flex; flex-direction: column; gap: 16px; }
+    .dish .photo { height: 270px; }
+    .dish-details { display: flex; flex-direction: column; gap: 7px; }
+    .dish-details .eyebrow { font-size: 11px; }
+    .dish-details h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 26px;
+      letter-spacing: -0.35px;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+    .dish-details p { font-size: 16px; line-height: 1.55; color: var(--body); }
+
+    /* ---------- Our story ---------- */
+    .story {
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      gap: 72px;
+      padding: 72px 80px;
+    }
+    .story .photo { width: 632px; height: 418px; flex-shrink: 0; }
+    .story-copy {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+      min-width: 0;
+    }
+    .story-copy h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 51px;
+      line-height: 1.1;
+      letter-spacing: -1.3px;
+      color: var(--espresso);
+    }
+    .story-copy h2 em { color: var(--brown); }
+    .story-copy p { font-size: 17px; line-height: 1.6; color: var(--body); }
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--brown);
+    }
+    .signature .eyebrow { font-size: 11px; letter-spacing: 1.9px; }
+
+    /* ---------- Tea ritual ---------- */
+    .ritual {
+      background: var(--cream);
+      padding: 76px 80px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .ritual .eyebrow { display: block; margin-bottom: 10px; }
+    .ritual h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 52px;
+      letter-spacing: -1.45px;
+      line-height: 1.1;
+      color: var(--espresso);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      border-top: 1px solid var(--divider);
+      padding-top: 13px;
+    }
+    .step .num {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      color: var(--brown);
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 30px;
+      color: var(--espresso);
+    }
+    .step p { font-size: 16px; line-height: 1.55; color: var(--body); }
+
+    /* ---------- Visit the café (contains the form) ---------- */
+    .visit {
+      background: var(--sage);
+      padding: 68px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 60px;
+      color: var(--ink-green);
+    }
+    .visit-invite { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .visit-invite .eyebrow { color: var(--ink-green); }
+    .visit-invite h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 52px;
+      letter-spacing: -1.4px;
+      line-height: 1.1;
+    }
+    .visit-invite p { font-size: 17px; line-height: 1.55; }
+
+    .visit-side {
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .divider { height: 1px; background: var(--olive); width: 100%; }
+    .hours-label {
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--ink-green);
+    }
+    .hours-value {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 25px;
+      color: var(--ink-green);
+    }
+
+    /* Signup form — only name, email, phone */
+    .signup {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .signup label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-green);
+    }
+    .signup input {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: 12px 14px;
+      border: 1px solid var(--olive);
+      border-radius: 8px;
+      background: var(--cream);
+      color: var(--espresso);
+    }
+    .signup input:focus { outline: 2px solid var(--brown); outline-offset: 1px; }
+    .signup button {
+      margin-top: 4px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .signup button:disabled { opacity: 0.6; cursor: wait; }
+    .form-status { font-size: 14px; min-height: 20px; color: var(--ink-green); }
+    .form-status.ok { color: #2f5a1c; font-weight: 700; }
+    .form-status.err { color: #8a2b1c; font-weight: 700; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: var(--espresso);
+      padding: 48px 80px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 29px;
+      color: var(--cream);
+    }
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-wordmark { display: flex; flex-direction: column; gap: 5px; }
+    .footer-wordmark .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 31px;
+      letter-spacing: 1px;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .footer-wordmark .tag {
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: var(--blush);
+    }
+    .footer-links {
+      display: flex;
+      gap: 36px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .footer-line { height: 1px; background: var(--footer-line); }
+    .footer-credits {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+    .footer-credits p:first-child { letter-spacing: 1px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .nav, .band, .favorites, .story, .ritual, .visit, .footer { padding-left: 40px; padding-right: 40px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 60px 40px; }
+      .hero h1 { font-size: 64px; }
+      .hero-photo { min-height: 420px; }
+      .nav-links { gap: 24px; }
+      .section-title { white-space: normal; font-size: 44px; }
+      .story { flex-direction: column; }
+      .story .photo { width: 100%; height: 360px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; align-items: flex-start; padding: 18px 24px; }
+      .nav-links { flex-wrap: wrap; gap: 16px; }
+      .hero-copy { padding: 48px 24px; }
+      .hero h1 { font-size: 52px; letter-spacing: -1.6px; }
+      .hero-actions { flex-wrap: wrap; }
+      .band { flex-direction: column; gap: 10px; text-align: center; padding: 20px 24px; }
+      .favorites, .ritual { padding: 56px 24px; }
+      .section-intro { flex-direction: column; align-items: flex-start; }
+      .section-intro p { width: 100%; }
+      .section-title, .ritual h2, .visit-invite h2 { font-size: 40px; white-space: normal; }
+      .dish-row, .steps { grid-template-columns: 1fr; }
+      .story { padding: 56px 24px; }
+      .story-copy h2 { font-size: 40px; }
+      .visit { flex-direction: column; padding: 56px 24px; }
+      .visit-side { width: 100%; }
+      .footer { padding: 40px 24px 24px; }
+      .footer-nav, .footer-credits { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-links { flex-wrap: wrap; gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="wordmark">
+      <span class="name">JHONWALTER</span>
+      <span class="tag">TRADITIONAL TEA  /  MODERN CAFE</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#menu">The menu</a>
+      <a href="#story">Our story</a>
+      <a href="#ritual">The tea ritual</a>
+    </nav>
+    <a class="btn btn-outline" href="#visit">Visit the café <span>↗</span></a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="tamil">தேநீர்</span>
+        <span class="eyebrow">/&nbsp;&nbsp; TRADITIONAL TEA, MODERN CAFE</span>
+      </div>
+      <h1>Slow down.<br />Sip something<br /><em>good.</em></h1>
+      <p class="hero-lede">South Indian tea traditions, thoughtfully brewed coffee, and something warm to share.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#menu">Explore the menu <span>↗</span></a>
+        <a class="text-link" href="#story">Our story &rarr;</a>
+      </div>
+    </div>
+    <div class="photo hero-photo" style="background-color:#5a3e2e;">
+      <img src="images/hero-chai.png" alt="Chai being poured from a height into a steel tumbler" />
+    </div>
+  </section>
+
+  <!-- Highlights band -->
+  <div class="band">
+    <span>SOUTH INDIAN TEA</span>
+    <span class="star">✦</span>
+    <span>SMALL-BATCH COFFEE</span>
+    <span class="star">✦</span>
+    <span>FRESH FROM THE KITCHEN</span>
+  </div>
+
+  <!-- House favorites -->
+  <section class="favorites" id="menu">
+    <div class="section-intro">
+      <div>
+        <span class="eyebrow">01   /   FROM THE MENU</span>
+        <h2 class="section-title">House favorites</h2>
+      </div>
+      <p>A few things we love to make, from the first pour to the last crumb.</p>
+    </div>
+
+    <div class="dish-row">
+      <article class="dish">
+        <div class="photo" style="background-color:#8b5a3c;">
+          <img src="images/chai.png" alt="House Masala Chai in a glass" />
+        </div>
+        <div class="dish-details">
+          <span class="eyebrow">01  /  TEA</span>
+          <h3>House Masala Chai</h3>
+          <p>Black tea simmered with milk, ginger, cardamom and warming spices.</p>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="photo" style="background-color:#7a5234;">
+          <img src="images/coffee.png" alt="South Indian filter coffee in a steel tumbler" />
+        </div>
+        <div class="dish-details">
+          <span class="eyebrow">02  /  COFFEE</span>
+          <h3>South Indian Filter Coffee</h3>
+          <p>A rich coffee and chicory decoction, finished with frothy milk.</p>
+        </div>
+      </article>
+
+      <article class="dish">
+        <div class="photo" style="background-color:#9c6b43;">
+          <img src="images/samosas.png" alt="Curry leaf samosas on a plate" />
+        </div>
+        <div class="dish-details">
+          <span class="eyebrow">03  /  SAVORY</span>
+          <h3>Curry Leaf Samosas</h3>
+          <p>Crisp pastry filled with spiced potato, peas and fragrant curry leaves.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Our story -->
+  <section class="story" id="story">
+    <div class="photo" style="background-color:#6e5140;">
+      <img src="images/story.png" alt="Café interior with a barista pouring tea" />
+    </div>
+    <div class="story-copy">
+      <span class="eyebrow">02   /   OUR STORY</span>
+      <h2>Rooted in ritual.<br /><em>Open to everyone.</em></h2>
+      <p>JHONWALTER takes its cue from South Indian tea stalls: the hiss of a kettle, the rhythm of a good pour, and the ease of a chat over a warm cup. We bring that same spirit to a café made for lingering.</p>
+      <div class="signature">
+        <span>✦</span>
+        <span class="eyebrow" style="font-size:11px;letter-spacing:1.9px;">MAKE TIME FOR TEA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- The tea ritual -->
+  <section class="ritual" id="ritual">
+    <div>
+      <span class="eyebrow">03   /   THE TEA RITUAL</span>
+      <h2>A good cup takes time.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Simmer</h3>
+        <p>We simmer black tea and spices in milk until the flavors have had time to come together.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Pull</h3>
+        <p>A long pour between two tumblers cools the chai a little and gives it a light froth.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Share</h3>
+        <p>Take it hot. Have it with something crisp. Leave time for a second cup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit the café + signup form -->
+  <section class="visit" id="visit">
+    <div class="visit-invite">
+      <span class="eyebrow">04   /   COME ON IN</span>
+      <h2>There’s a seat for you.</h2>
+      <p>Come for a quick chai or settle in for a long catch-up.</p>
+    </div>
+
+    <div class="visit-side">
+      <div class="divider"></div>
+      <span class="hours-label">LOCATION &amp; HOURS</span>
+      <span class="hours-value">To be announced</span>
+
+      <form class="signup" id="signupForm" novalidate>
+        <label>
+          Name
+          <input type="text" name="name" id="name" placeholder="Your name" autocomplete="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+        <label>
+          Phone
+          <input type="tel" name="phone" id="phone" placeholder="+91 00000 00000" autocomplete="tel" required />
+        </label>
+        <button type="submit" id="submitBtn">Keep me posted</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-nav">
+      <div class="footer-wordmark">
+        <span class="name">JHONWALTER</span>
+        <span class="tag">TRADITIONAL TEA  /  MODERN CAFE</span>
+      </div>
+      <nav class="footer-links">
+        <a href="#menu">The menu</a>
+        <a href="#story">Our story</a>
+        <a href="#ritual">The tea ritual</a>
+        <a href="#visit">Visit the café</a>
+      </nav>
+    </div>
+    <div class="footer-line"></div>
+    <div class="footer-credits">
+      <p>© JHONWALTER</p>
+      <p>Traditional Tea &amp; Modern Cafe</p>
+    </div>
+  </footer>
+
+  <script>
+    // Deployed Google Apps Script web app URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxp_mYwPMowjKE-1H_wPVYwsCjjG4pfO1CMOoSvf0kn4apLg4CW2WIFpJKT61h1epqT/exec";
+
+    const form = document.getElementById("signupForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function setStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = "form-status" + (type ? " " + type : "");
+    }
+
+    function showSuccess() {
+      setStatus("Thank you — we’ll be in touch.", "ok");
+      form.reset();
+      submitBtn.disabled = false;
+    }
+
+    function showError() {
+      setStatus("Something went wrong. Please try again.", "err");
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        setStatus("Please fill in your name, email and phone.", "err");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus("Sending…", "");
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
